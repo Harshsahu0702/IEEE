@@ -23,10 +23,10 @@ def load_config():
         with open(CONFIG_FILE, "r") as f:
             return json.load(f)
     return {
-        "mqtt_host": "localhost",
-        "mqtt_port": 1883,
-        "mqtt_username": "omnisense_user",
-        "mqtt_password": "omnisense_pass",
+        "mqtt_host": os.environ.get("MQTT_BROKER_HOST", "localhost"),
+        "mqtt_port": int(os.environ.get("MQTT_BROKER_PORT", "1883")),
+        "mqtt_username": os.environ.get("MQTT_USERNAME", ""),
+        "mqtt_password": os.environ.get("MQTT_PASSWORD", ""),
         "device_id": "uno-q-env-01",
         "serial_port": "/dev/ttyATH0",
         "baud_rate": 115200

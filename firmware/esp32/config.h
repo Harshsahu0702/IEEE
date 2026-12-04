@@ -5,11 +5,11 @@
 #define WIFI_SSID "Your_WiFi_SSID"
 #define WIFI_PASSWORD "Your_WiFi_Password"
 
-// OmniSense Mosquitto MQTT Broker Configuration
-#define MQTT_BROKER_HOST "192.168.1.100"
+// OmniSense MQTT Broker Configuration
+#define MQTT_BROKER_HOST "YOUR_LAPTOP_IP"
 #define MQTT_BROKER_PORT 1883
-#define MQTT_USERNAME "omnisense_user"
-#define MQTT_PASSWORD "omnisense_pass"
+#define MQTT_USERNAME ""
+#define MQTT_PASSWORD ""
 
 // Device Identity
 #define DEVICE_ID "esp32-env-01"

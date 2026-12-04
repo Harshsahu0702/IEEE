@@ -21,8 +21,10 @@ import cv2
 import paho.mqtt.client as mqtt
 
 # Configuration (override via environment variables or edit defaults)
-LAPTOP_MQTT_HOST = os.environ.get("OMNISENSE_HOST", "192.168.1.100")
+LAPTOP_MQTT_HOST = os.environ.get("OMNISENSE_HOST", "localhost")
 MQTT_PORT = int(os.environ.get("MQTT_PORT", "1883"))
+MQTT_USER = os.environ.get("MQTT_USERNAME", "")
+MQTT_PASS = os.environ.get("MQTT_PASSWORD", "")
 DEVICE_ID = os.environ.get("DEVICE_ID", "uno-q-cam-01")
 CAMERA_INDEX = int(os.environ.get("CAMERA_INDEX", "0"))
 STREAM_PORT = int(os.environ.get("STREAM_PORT", "8080"))
@@ -68,7 +70,8 @@ def main():
 
     # 1. Connect to OmniSense MQTT broker on laptop
     client = mqtt.Client(client_id=f"uno_q_edge_{DEVICE_ID}")
-    client.username_pw_set("omnisense_user", "omnisense_pass")
+    if MQTT_USER:
+        client.username_pw_set(MQTT_USER, MQTT_PASS)
     try:
         client.connect(LAPTOP_MQTT_HOST, MQTT_PORT, 60)
         client.loop_start()

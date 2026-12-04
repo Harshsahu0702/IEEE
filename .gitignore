@@ -46,3 +46,9 @@ reports/*.csv
 *.pt
 .DS_Store
 Thumbs.db
+
+# Local IDE & AI Assistant Configs
+.agent/
+.gemini/
+.vscode/
+PROJECT_RULES.md

@@ -14,12 +14,17 @@ import requests
 import serial.tools.list_ports
 import serial
 import paho.mqtt.client as mqtt
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
 
 API_URL = os.environ.get("OMNISENSE_API_URL", "http://localhost:8000/api")
 MQTT_HOST = os.environ.get("MQTT_BROKER_HOST", "localhost")
 MQTT_PORT = int(os.environ.get("MQTT_BROKER_PORT", "1883"))
-MQTT_USER = os.environ.get("MQTT_USERNAME", "omnisense_user")
-MQTT_PASS = os.environ.get("MQTT_PASSWORD", "omnisense_pass")
+MQTT_USER = os.environ.get("MQTT_USERNAME", "")
+MQTT_PASS = os.environ.get("MQTT_PASSWORD", "")
 DEFAULT_BAUD = 9600
 
 alarm_active = False
@@ -119,14 +124,14 @@ def main():
 
     ports = list_ports()
     if not ports:
-        print("\n❌ Koi bhi COM Port detect nahi hua!")
+        print("\n❌ No COM ports detected.")
         print("\n[Troubleshooting Steps]:")
-        print("1. Data Cable Check: Phone ki data cable use karein (sirf charging cable nahi).")
-        print("2. USB Port Badlein: Laptop ke dusre USB port me lagakar dekhein.")
-        print("3. CH340 Driver: Agar clone Arduino hai, toh CH341SER driver install karein.")
+        print("1. Data Cable Check: Use a USB data cable (not a charge-only cable).")
+        print("2. USB Port: Try a different USB port on your machine.")
+        print("3. CH340 Driver: For clone Arduino boards, install the CH340/CH341 serial driver.")
         return
 
-    print("\nDetect huye Ports:")
+    print("\nDetected COM Ports:")
     for i, p in enumerate(ports):
         print(f" [{i+1}] {p.device} - {p.description}")
 
@@ -144,7 +149,7 @@ def main():
         print("  - Pin 13: Built-in LED (Will flash RED on Threat Alert)")
         print("  - Pin 8 : External Alert Buzzer/LED")
     except Exception as e:
-        print(f"❌ Port open nahi ho paya: {e}")
+        print(f"❌ Failed to open serial port: {e}")
         return
 
     print("\n[Active] Reading Arduino sensor telemetry & ready for threat alarms...")
@@ -156,16 +161,13 @@ def main():
 
     # Interactive input thread for instant manual testing
     def manual_input_loop():
-        global alarm_active
         while True:
             try:
                 cmd = sys.stdin.readline().strip().lower()
                 if cmd in ["alarm", "on", "1"]:
-                    ser.write(b"ALARM:ON\n")
-                    print("\n🚨 [MANUAL TRIGGER] Sent ALARM:ON to Arduino -> RED LED FLASHING!")
+                    _apply_alarm_state(ser, True, threat_type="manual_test", source="MANUAL")
                 elif cmd in ["off", "0", "stop"]:
-                    ser.write(b"ALARM:OFF\n")
-                    print("\n🟢 [MANUAL CLEAR] Sent ALARM:OFF to Arduino -> Normal Mode.")
+                    _apply_alarm_state(ser, False, source="MANUAL")
             except Exception:
                 break
 
@@ -207,8 +209,12 @@ def main():
             except Exception:
                 pass
             break
+        except serial.SerialException as ex:
+            print(f"\n❌ Serial connection lost: {ex}")
+            break
         except Exception as ex:
-            pass
+            print(f"Bridge loop error: {ex}")
+            time.sleep(0.5)
 
 if __name__ == "__main__":
     main()
