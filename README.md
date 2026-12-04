@@ -1,75 +1,131 @@
 # OmniSense AI — Universal AI+IoT Autonomous Monitoring Platform
 
-**OmniSense AI** is a real-time, multi-modal AI+IoT monitoring platform built with FastAPI, React, YOLO-World (OpenVINO INT8), Vision-Language Reasoning (Gemini / Ollama), and MQTT edge telemetry. Operators specify **any** real-world monitoring goal in natural language (English or Hinglish), review and approve the generated plan, inspect live 20 FPS annotated video and adaptive sensor telemetry, and verify incidents under a strict **Human-in-the-Loop Governance Gate**.
+**OmniSense AI** transforms existing cameras and low-cost IoT sensors into a **natural-language reconfigurable monitoring system**. Instead of deploying separate hardcoded AI models for every use case, operators describe any monitoring goal in plain English or Hinglish, approve the generated plan, view live 20 FPS annotated video with adaptive sensor telemetry, and verify alerts under strict **Human-in-the-Loop Governance**.
 
 ---
 
-## Key Features & Architecture
+## The Problem & Business Solution
 
-1. **Universal Monitoring Engine (Zero Scenario Sprawl)**
-   - Replaces rigid per-scenario plugins with a **Universal VLM + Motion Filter** pipeline (`backend/monitoring/universal/` & `universal_runner.py`).
-   - **Tier 1 — Fast Open-Vocabulary Detector (`UniversalWorldDetector`):** Uses OpenVINO Static INT8 (`yolov8s-worldv2_int8_openvino_model/`) for low-latency CPU detection and PyTorch `YOLOWorld` (`yolov8s-worldv2.pt`) with cached CLIP embeddings for arbitrary open-vocabulary targets.
-   - **Tier 2 — Cognitive VLM Reasoner (`VLMReasoner`):** Evaluates motion-gated frames against the operator's natural-language goal using Google Gemini (cloud) or local Ollama (`moondream`), with an offline heuristic fallback.
-   - **20 FPS Motion Tripwire (`MotionFilter`):** Rising-edge frame differencing (<2 ms CPU) gates VLM calls so static scenes consume minimal compute.
+* **The Problem:** Traditional CCTV is passive (requiring continuous human attention), while conventional AI surveillance tools are rigid single-purpose systems—requiring separate models and retraining for PPE checks, intrusion, crowd limits, or hazard detection.
+* **Our Solution:** One unified AI+IoT platform that combines fast open-vocabulary object detection (**YOLO-World / OpenVINO INT8**), motion-gated semantic reasoning (**Gemini / Ollama VLM**), and **MQTT sensor telemetry** (Arduino / ESP32 / host metrics)—reconfigured in seconds through natural language with built-in privacy guardrails.
 
-2. **Human-in-the-Loop Governance & Privacy Guardrails**
-   - **Gate 1 — Plan Approval Gate:** Natural-language commands are parsed into strict Pydantic `MonitoringPlan` schemas (`pending_approval`) and never execute until an operator explicitly clicks **Approve**.
-   - **Gate 2 — Incident Review Gate:** AI-detected events always enter SQLite as `pending_review` with an evidence snapshot saved to `evidence/`; only an authorized operator can mark them `confirmed`, `false_positive`, or `resolved`.
-   - **Safety Policy & Audit Trail:** `SafetyPolicy` (`backend/agents/safety.py`) blocks facial recognition, biometric identification, and prompt-injection attempts, logging every decision to an immutable `audit_logs` table.
+---
 
-3. **Low-Latency Streaming & Performance Engineering**
-   - **20 FPS WebSocket `<canvas>` Feed:** Binary JPEG frames stream over `/ws/live-feed` with timestamp gating and `createImageBitmap` GPU rendering (eliminating HTTP MJPEG TCP buffer drift).
-   - **Single-Inference Producer & Pre-Encoding:** YOLO detection and JPEG compression run once per frame in the worker thread; disk snapshot writes and SQLite commits are offloaded asynchronously (`_persist_evidence_async`).
-   - **Sub-15ms Hardware Alarm Push:** Alerts publish over MQTT (`omnisense/alerts/strobe`) directly to `run_arduino_bridge.py` (`ALARM:ON` / `ALARM:OFF`), replacing slow HTTP polling.
-   - **Two-Speed Adaptive React UI:** Live video and alert badges update at 20 FPS while Recharts trend graphs update at 1 Hz to keep browser main-thread usage low.
+## Visual Examples (Target Isolation vs. Semantic Reasoning)
 
-4. **Dynamic Hardware Discovery & Edge IoT**
-   - Probes local webcams, Arduino USB serial ports (`COM*`), IP cameras, and verified host telemetry via `psutil` (`backend/iot/hardware_discovery.py`).
-   - Includes a standalone pure-Python MQTT broker (`backend/iot/run_broker.py`), an IoT telemetry simulator (`backend/iot/simulator.py`), and optional microcontroller firmware (`firmware/`).
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <strong>Tier 1 — Open-Vocabulary Object Isolation</strong><br/>
+      Prompt: <code>"Alert if a car comes in the frame"</code><br/><br/>
+      <img src="assets/example_car.jpg" alt="Car Detection Example" width="100%"/>
+      <br/><sub>Isolates only <code>car</code> targets in red while ignoring surrounding motorbikes and riders.</sub>
+    </td>
+    <td width="50%" align="center">
+      <strong>Tier 2 — VLM Contextual Action Reasoning</strong><br/>
+      Prompt: <code>"Alert if a person is using a mobile phone"</code><br/><br/>
+      <img src="assets/example_phone.jpg" alt="Mobile Phone Usage Detection Example" width="100%"/>
+      <br/><sub>Distinguishes active mobile phone usage from people merely standing or conversing.</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+## Why OmniSense AI?
+
+| Capability | Traditional CCTV | Single-Purpose AI Camera | **OmniSense AI** |
+| :--- | :--- | :--- | :--- |
+| **Rule Setup** | Manual watching | Hardcoded per task | **Natural language (zero retraining)** |
+| **Detection Scope** | None | Fixed class list | **Open-vocabulary + VLM action reasoning** |
+| **Sensor Fusion** | Video only | Usually video only | **Vision + MQTT IoT (Temp, Gas, Motion)** |
+| **Privacy & Control** | Raw recording | Automated black-box flags | **Anti-biometric policy + Dual Human Gates** |
+
+---
+
+## Real-World Applications
+
+Powered by a single adaptive engine (`UniversalMonitorRunner`) with zero scenario-specific code sprawl:
+
+| Domain | Example Monitoring Goal | Sensors / Signals Used |
+| :--- | :--- | :--- |
+| **Industrial & Lab Safety** | Gas leaks, smoke, overheating, missing PPE | Camera + MQ-2 Gas + DHT22 Temp |
+| **Campus & Exam Integrity** | Unauthorized mobile phone use or room disruption | Open-Vocab Detector + VLM Reasoner |
+| **Smart Facility & Perimeter** | Unauthorized vehicles or after-hours activity | Camera + PIR Motion + Arduino Alarm |
+| **Assisted / Elderly Care** | Fall/inactivity posture detection + air quality | VLM Posture Check + Ambient Sensors |
 
 ---
 
 ## System Architecture
 
-```mermaid
-flowchart TD
-    subgraph Frontend["React SOC Dashboard (Vite + Tailwind + Recharts)"]
-        UI_Cmd["AI Command Center (NL Input & Profiles)"]
-        UI_Gate["Plan Approval Gate"]
-        UI_Live["Live Monitoring (20 FPS Canvas + Adaptive Charts)"]
-        UI_Events["Events & Alerts (Human Review Gate)"]
-        UI_Reports["Reports & Audits (PDF / CSV)"]
-    end
+<p align="center">
+  <img src="assets/architecture.png" alt="OmniSense AI System Architecture" width="100%"/>
+</p>
 
-    subgraph Backend["FastAPI Modular Monolith"]
-        API["REST API & WebSockets (/ws/dashboard, /ws/live-feed)"]
-        Agent["Master Agent (SafetyPolicy + Gemini/Fallback Parser)"]
-        Runner["UniversalMonitorRunner (MotionFilter + YOLO-World + VLM)"]
-        EnvPlugin["Environment Plugin (DHT22 / MQ-2 / PIR)"]
-        ReportsMod["ReportLab PDF & CSV Generator"]
-        DB[(SQLite Database)]
-    end
+### How It Works (3-Step Operator Workflow)
+1. **Command & Approve (Gate 1):** Enter a monitoring goal in the **Command Center**. `MasterAgent` validates safety rules and generates a structured `MonitoringPlan` (`pending_approval`)—no background worker starts until an operator clicks **Approve**.
+2. **Monitor Live at 20 FPS:** `UniversalMonitorRunner` streams annotated frames over WebSocket (`/ws/live-feed` to `<canvas>`) alongside context-adaptive Recharts telemetry (`HardwareSelectorPanel` + `AdaptiveMonitorPanel`).
+3. **Verify & Export (Gate 2):** Triggered incidents flash a `<15ms` MQTT hardware alarm (`run_arduino_bridge.py` → `ALARM:ON`) and save a snapshot asynchronously to `evidence/` with status `pending_review`. Operators inspect and mark events (`confirmed` / `false_positive` / `resolved`) and export **PDF/CSV Audit Reports**.
 
-    subgraph IoT["IoT & Edge Layer"]
-        Broker["Standalone Python MQTT Broker (1883)"]
-        Bridge["Arduino USB Serial Bridge (run_arduino_bridge.py)"]
-        Sim["CLI Telemetry Simulator (simulator.py)"]
-        FW["Optional Edge Firmware (UNO Q / ESP32)"]
-    end
+---
 
-    UI_Cmd -->|Natural Language Goal| API
-    API --> Agent --> UI_Gate
-    UI_Gate -->|Operator Approve| Runner
-    Runner -->|Live Frames & Metrics| API
-    Runner -->|Pending Review + Snapshot| DB
-    Broker -->|MQTT Telemetry| EnvPlugin
-    Bridge --> Broker
-    Sim --> Broker
-    FW --> Broker
-    API --> UI_Live
-    DB --> UI_Events
-    DB --> ReportsMod --> UI_Reports
+## Ethical AI & Privacy Guarantees
+
+* **Zero Facial Recognition / Biometrics:** `SafetyPolicy` (`backend/agents/safety.py`) blocks facial recognition, identity tracking, and prompt-injection commands, logging all attempts to an immutable `audit_logs` table.
+* **Dual Human Governance Gates:** AI never auto-starts tasks (Gate 1) and never auto-confirms incidents (Gate 2).
+* **Ephemeral Video & Auto-Retention:** Raw video streams are never recorded to disk; only incident snapshots are saved and automatically purged after `DATA_RETENTION_DAYS` (default: 30 days).
+
+---
+
+## Verified Prompt Examples
+
+| Prompt | Execution Path |
+| :--- | :--- |
+| `"Alert if a car comes in the frame"` | **Tier 1:** Isolates `car` via YOLO-World / OpenVINO INT8 |
+| `"Alert if a person is using a mobile phone"` | **Tier 1 + Tier 2:** Detects `person`/`cell phone` and verifies action via VLM |
+| `"Monitor gas above 400 ppm and temp above 35°C"` | **IoT:** Routes to `EnvironmentMonitoringPlugin` over MQTT |
+| `"Monitor this room for 30 minutes for any fall"` | **Scheduler + VLM:** Runs `UniversalMonitorRunner` with a 30-min auto-stop timer |
+| `"Identify faces in the lobby"` | **Blocked:** Rejected by `SafetyPolicy` and logged to `audit_logs` |
+
+---
+
+## Tech Stack
+
+| Layer | Technologies |
+| :--- | :--- |
+| **Backend** | FastAPI, Uvicorn, SQLAlchemy, SQLite, Pydantic v2, ReportLab (PDF/CSV) |
+| **Vision & AI** | OpenVINO Static INT8, Ultralytics YOLO-World v2, OpenCV, Google Gemini / Ollama (`moondream`) |
+| **Frontend** | React 18, Vite, Tailwind CSS, Recharts, WebSocket `<canvas>` |
+| **IoT & Edge** | `amqtt` (Standalone Broker), `paho-mqtt`, `pyserial`, `psutil`, Arduino UNO Q / ESP32 |
+
+---
+
+## Quickstart
+
+### 1. Configure Environment & Dependencies
+```powershell
+copy .env.example .env   # Add GEMINI_API_KEY (optional; offline fallback works without it)
+pip install -r requirements.txt
+cd frontend && npm install && cd ..
 ```
+
+### 2. Run Services (Separate Terminals)
+```powershell
+# Terminal 1: Standalone Python MQTT Broker
+python backend/iot/run_broker.py
+
+# Terminal 2: FastAPI Backend (http://localhost:8000/docs)
+python backend/main.py
+
+# Terminal 3: React SOC Dashboard (http://localhost:5173)
+cd frontend && npm run dev
+
+# Terminal 4 (Optional): Simulated IoT Sensors OR Physical Arduino USB Bridge
+python backend/iot/simulator.py
+# python run_arduino_bridge.py
+```
+
+> **Demo Login:** On first startup, `init_database()` seeds a default admin account (`admin` / `admin123`) for testing. Change credentials and `SECRET_KEY` before production deployment.
 
 ---
 
@@ -77,87 +133,19 @@ flowchart TD
 
 ```text
 .
+├── assets/                                # Architecture diagram & README visual examples
 ├── backend/
-│   ├── main.py                     # FastAPI entrypoint, CORS, static /evidence mount, lifespan warmup
-│   ├── config.py                   # Pydantic Settings (.env loader)
-│   ├── agents/                     # MasterAgent, SafetyPolicy, Gemini & Hinglish/English fallback parsers
-│   ├── api/                        # Auth, Agent, Tasks, Devices, Events, Reports, Profiles, Video, WebSocket
-│   ├── database/                   # SQLAlchemy models, CRUD helpers, SQLite init & seed data
-│   ├── iot/                        # MQTT client, standalone broker, hardware discovery, simulator
-│   ├── monitoring/                 # UniversalMonitorRunner, plugin registry, environment & universal plugins, retention cleanup
-│   ├── reports/                    # ReportLab PDF & CSV report generator
-│   └── vision/                     # Threaded CameraStream, UniversalWorldDetector (YOLO-World/OpenVINO), MotionFilter, VLMReasoner
-├── frontend/
-│   ├── src/                        # React pages, AdaptiveMonitorPanel, HardwareSelectorPanel, LiveVideoCanvas, services
-│   ├── package.json
-│   └── vite.config.js
-├── firmware/                       # Optional edge sketches & scripts (Arduino UNO Q, ESP32, USB Serial test sketch)
-├── yolov8s-worldv2_int8_openvino_model/  # Compiled OpenVINO Static INT8 detector
-├── run_arduino_bridge.py           # USB Serial <-> MQTT bridge for physical Arduino alarms & sensors
-├── requirements.txt                # Python dependencies
-└── .env.example                    # Environment configuration template
+│   ├── agents/                            # MasterAgent, SafetyPolicy, Gemini & fallback parsers, scheduler
+│   ├── api/                               # REST endpoints, WebSocket live feed, auth, reports
+│   ├── database/                          # SQLAlchemy models, CRUD, SQLite init & seeding
+│   ├── iot/                               # Standalone MQTT broker, subscriber, hardware discovery, simulator
+│   ├── monitoring/                        # UniversalMonitorRunner, plugin registry, environment & universal plugins
+│   ├── reports/                           # ReportLab PDF & CSV report generator
+│   └── vision/                            # CameraStream, UniversalWorldDetector, MotionFilter, VLMReasoner
+├── frontend/                              # React + Vite + Tailwind SOC dashboard & adaptive panels
+├── firmware/                              # Optional Arduino UNO Q, ESP32, and USB serial test sketches
+├── yolov8s-worldv2_int8_openvino_model/   # Compiled OpenVINO Static INT8 detector
+├── run_arduino_bridge.py                  # USB Serial <-> MQTT bridge for Arduino sensors & alarms
+├── requirements.txt
+└── .env.example
 ```
-
----
-
-## Quickstart (Local Host)
-
-### 1. Configure Environment
-Copy `.env.example` to `.env` and set your `GEMINI_API_KEY` (optional—offline fallback parsers operate if omitted):
-```powershell
-copy .env.example .env
-```
-
-### 2. Install Dependencies
-```powershell
-pip install -r requirements.txt
-cd frontend
-npm install
-cd ..
-```
-
-### 3. Run the Platform (Separate Terminals)
-
-**Terminal 1 — Standalone MQTT Broker:**
-```powershell
-python backend/iot/run_broker.py
-```
-
-**Terminal 2 — FastAPI Backend:**
-```powershell
-python backend/main.py
-```
-* API Docs: `http://localhost:8000/docs`
-* Health Check: `http://localhost:8000/api/health`
-
-**Terminal 3 — React SOC Dashboard:**
-```powershell
-cd frontend
-npm run dev
-```
-* Dashboard: `http://localhost:5173`
-
-**Terminal 4 (Optional) — IoT Simulator or Arduino USB Bridge:**
-```powershell
-# Simulated sensor stream (add --spike to test gas/thermal alerts):
-python backend/iot/simulator.py
-
-# OR physical Arduino USB Serial bridge (requires pyserial):
-python run_arduino_bridge.py
-```
-
----
-
-## Environment Variables (`.env.example`)
-
-| Variable | Default | Description |
-|---|---|---|
-| `DATABASE_URL` | `sqlite:///./omnisense.db` | SQLAlchemy SQLite database URI |
-| `SECRET_KEY` | `change-in-production` | JWT signing secret |
-| `GEMINI_API_KEY` | `""` | Google Gemini API key (optional; offline fallback works without it) |
-| `VLM_PROVIDER` | `gemini` | VLM backend (`gemini`, `ollama`, or `offline`) |
-| `OLLAMA_HOST` / `OLLAMA_MODEL` | `http://127.0.0.1:11434` / `moondream` | Local VLM endpoint and model |
-| `MQTT_BROKER_HOST` / `PORT` | `localhost` / `1883` | MQTT broker host and TCP port |
-| `CAMERA_INDEX` | `0` | Default webcam index |
-| `EVIDENCE_DIR` | `./evidence` | Local directory for incident snapshots (auto-created, gitignored) |
-| `DATA_RETENTION_DAYS` | `30` | Auto-purge evidence snapshots older than N days on startup |
