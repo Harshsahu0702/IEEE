@@ -35,7 +35,7 @@ class TelemetryPayload(BaseModel):
 
 
 class DeviceStatusPayload(BaseModel):
-    """Payload for omnisense/devices/{device_id}/status topic."""
+    """Payload for ims/devices/{device_id}/status topic."""
     device_id: str = Field(..., min_length=1, max_length=64, pattern=r"^[a-zA-Z0-9_\-]+$")
     status: str = Field(..., pattern=r"^(online|offline|booting|error)$")
     ip_address: Optional[str] = None

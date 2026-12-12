@@ -110,7 +110,7 @@ class MQTTClientService:
     def is_connected(self) -> bool:
         return self._is_connected
 
-    def publish_alarm(self, payload: dict, topic: str = "omnisense/alerts/alarm"):
+    def publish_alarm(self, payload: dict, topic: str = "ims/alerts/alarm"):
         """Publish alarm trigger to MQTT so physical actuators & Arduino devices react."""
         if self._client and self._is_connected:
             try:

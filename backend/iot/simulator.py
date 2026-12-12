@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-OmniSense AI - IoT Device Telemetry Simulator
+IMS (Intelligent Monitoring System) - IoT Device Telemetry Simulator
 Simulates a multi-sensor station (DHT22 + MQ-2 + PIR) publishing over MQTT.
 Usage:
     python backend/iot/simulator.py --device-id env-station-01
@@ -32,7 +32,7 @@ def run_simulator(
     password: str = ""
 ):
     print("=" * 60)
-    print(f"OMNISENSE AI - IOT TELEMETRY SIMULATOR")
+    print(f"IMS - IOT TELEMETRY SIMULATOR")
     print(f"Target Broker : {host}:{port}")
     print(f"Device ID     : {device_id}")
     print(f"Interval      : {interval}s")
@@ -61,7 +61,7 @@ def run_simulator(
         return
 
     # Announce device online status
-    status_topic = f"omnisense/devices/{device_id}/status"
+    status_topic = f"ims/devices/{device_id}/status"
     status_payload = {
         "device_id": device_id,
         "status": "online",
@@ -71,7 +71,7 @@ def run_simulator(
     client.publish(status_topic, json.dumps(status_payload), qos=1)
     print(f"✓ Published status 'online' to topic: {status_topic}")
 
-    telemetry_topic = f"omnisense/devices/{device_id}/telemetry"
+    telemetry_topic = f"ims/devices/{device_id}/telemetry"
     published_count = 0
 
     try:
@@ -117,7 +117,7 @@ def run_simulator(
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="OmniSense AI IoT Telemetry Simulator")
+    parser = argparse.ArgumentParser(description="IMS (Intelligent Monitoring System) IoT Telemetry Simulator")
     parser.add_argument("--host", default=settings.MQTT_BROKER_HOST, help="MQTT broker host")
     parser.add_argument("--port", type=int, default=settings.MQTT_BROKER_PORT, help="MQTT broker port")
     parser.add_argument("--device-id", default="simulated-env-01", help="Device identifier string")

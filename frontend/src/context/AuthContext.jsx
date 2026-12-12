@@ -4,10 +4,10 @@ import { api } from '../services/api';
 const AuthContext = createContext(null);
 
 export const AuthProvider = ({ children }) => {
-  const [token, setToken] = useState(() => sessionStorage.getItem('omnisense_token'));
+  const [token, setToken] = useState(() => sessionStorage.getItem('ims_token'));
   const [user, setUser] = useState(() => {
     try {
-      return JSON.parse(sessionStorage.getItem('omnisense_user') || 'null');
+      return JSON.parse(sessionStorage.getItem('ims_user') || 'null');
     } catch {
       return null;
     }
@@ -26,7 +26,7 @@ export const AuthProvider = ({ children }) => {
       api.auth.getProfile()
         .then((userData) => {
           setUser(userData);
-          sessionStorage.setItem('omnisense_user', JSON.stringify(userData));
+          sessionStorage.setItem('ims_user', JSON.stringify(userData));
         })
         .catch(() => logout())
         .finally(() => setLoading(false));

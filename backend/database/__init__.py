@@ -1,5 +1,5 @@
 """
-Database Package for OmniSense AI
+Database Package for IMS (Intelligent Monitoring System)
 """
 from backend.database.connection import Base, engine, SessionLocal, get_db
 from backend.database.models import (

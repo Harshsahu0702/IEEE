@@ -2,28 +2,28 @@ const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:8000';
 
 class ApiClient {
   constructor() {
-    this.token = sessionStorage.getItem('omnisense_token') || null;
-    this.user = JSON.parse(sessionStorage.getItem('omnisense_user') || 'null');
+    this.token = sessionStorage.getItem('ims_token') || null;
+    this.user = JSON.parse(sessionStorage.getItem('ims_user') || 'null');
   }
 
   setToken(token, user = null) {
     this.token = token;
     if (token) {
-      sessionStorage.setItem('omnisense_token', token);
+      sessionStorage.setItem('ims_token', token);
     } else {
-      sessionStorage.removeItem('omnisense_token');
+      sessionStorage.removeItem('ims_token');
     }
     if (user) {
       this.user = user;
-      sessionStorage.setItem('omnisense_user', JSON.stringify(user));
+      sessionStorage.setItem('ims_user', JSON.stringify(user));
     }
   }
 
   clearToken() {
     this.token = null;
     this.user = null;
-    sessionStorage.removeItem('omnisense_token');
-    sessionStorage.removeItem('omnisense_user');
+    sessionStorage.removeItem('ims_token');
+    sessionStorage.removeItem('ims_user');
   }
 
   async request(endpoint, options = {}) {

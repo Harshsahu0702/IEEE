@@ -53,7 +53,7 @@ class PluginMetadata(BaseModel):
 
 class MonitoringPlugin(ABC):
     """
-    Standard base class for all OmniSense monitoring plugins.
+    Standard base class for all IMS monitoring plugins.
     Enforces a uniform lifecycle and data processing interface.
     """
 

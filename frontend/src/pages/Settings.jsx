@@ -132,7 +132,7 @@ export default function Settings() {
 
   const [settings, setSettings] = useState(() => {
     try {
-      const stored = localStorage.getItem('omnisense-settings');
+      const stored = localStorage.getItem('ims-settings');
       return stored
         ? { ...initialDefaults, ...JSON.parse(stored) }
         : initialDefaults;
@@ -163,7 +163,7 @@ export default function Settings() {
     }
 
     localStorage.setItem(
-      'omnisense-settings',
+      'ims-settings',
       JSON.stringify(settings)
     );
 
@@ -493,7 +493,7 @@ export default function Settings() {
             <SectionHeader
               icon={Database}
               title="Runtime Infrastructure"
-              description="Technology stack powering OmniSense AI."
+              description="Technology stack powering IMS (Intelligent Monitoring System)."
             />
 
             <div className="space-y-4">
@@ -537,7 +537,7 @@ export default function Settings() {
             </div>
 
             <p className="text-xs text-slate-500 leading-relaxed mt-3">
-              OmniSense AI uses privacy-first computer vision
+              IMS (Intelligent Monitoring System) uses privacy-first computer vision
               architecture with human-supervised monitoring
               and local data processing.
             </p>
@@ -553,7 +553,7 @@ export default function Settings() {
 
       {/* FOOTER */}
       <footer className="border-t border-slate-200 pt-5 flex flex-wrap justify-between gap-3 text-xs text-slate-400">
-        <span>© 2026 OmniSense AI</span>
+        <span>© 2026 IMS (Intelligent Monitoring System)</span>
         <span>Intelligent Monitoring · Privacy First</span>
       </footer>
 

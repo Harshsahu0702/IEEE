@@ -426,7 +426,7 @@ class UniversalMonitorRunner:
                     "description": description,
                     "timestamp": time.time(),
                 },
-                topic="omnisense/alerts/strobe",
+                topic="ims/alerts/strobe",
             )
         except Exception as e:
             logger.debug(f"Direct alarm trigger warning: {e}")

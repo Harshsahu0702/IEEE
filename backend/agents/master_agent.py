@@ -15,7 +15,7 @@ logger = logging.getLogger(__name__)
 
 class MasterAgent:
     """
-    OmniSense Master Agent.
+    IMS (Intelligent Monitoring System) Master Agent.
     Pipeline:
     1. Safety & Guardrail Policy evaluation (Block facial recognition & prompt injections).
     2. Intent parsing (Gemini LLM API with fallback to deterministic keyword parser).
@@ -52,7 +52,7 @@ class MasterAgent:
                 return CommandResponse(
                     status="blocked",
                     explanation=PlanExplanation(
-                        what_i_understood="Command violates OmniSense AI safety, privacy, or ethical policies.",
+                        what_i_understood="Command violates IMS safety, privacy, or ethical policies.",
                         modules_chosen=[],
                         why="Safety policy violation.",
                         confidence=1.0,

@@ -1,5 +1,5 @@
 /*
- * OmniSense AI - Arduino Firmware with Bi-Directional Threat Alarm
+ * IMS (Intelligent Monitoring System) - Arduino Firmware with Bi-Directional Threat Alarm
  * 
  * Hardware Output:
  * - Pin 13: Built-in Board LED (Strobes rapidly when Threat Alarm is active)
@@ -31,7 +31,7 @@ void setup() {
 void loop() {
   unsigned long now = millis();
 
-  // 1. Check for incoming commands from OmniSense Python Bridge
+  // 1. Check for incoming commands from IMS Python Bridge
   if (Serial.available() > 0) {
     String cmd = Serial.readStringUntil('\n');
     cmd.trim();

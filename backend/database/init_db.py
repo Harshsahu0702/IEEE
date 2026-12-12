@@ -38,7 +38,7 @@ def init_database():
         if not admin_user:
             admin_user = User(
                 username="admin",
-                email="admin@omnisense.local",
+                email="admin@ims.local",
                 hashed_password=hash_password("admin123"),
                 role="admin",
                 is_active=True

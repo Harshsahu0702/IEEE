@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-OmniSense AI - Arduino Uno Q Linux Bridge MQTT Publisher
+IMS (Intelligent Monitoring System) - Arduino Uno Q Linux Bridge MQTT Publisher
 Runs on the embedded Linux side of Arduino Uno Q.
 Reads JSON from the MCU serial bridge and publishes to Mosquitto MQTT.
 
@@ -36,8 +36,8 @@ def load_config():
 def main():
     cfg = load_config()
     device_id = cfg.get("device_id", "uno-q-env-01")
-    telemetry_topic = f"omnisense/devices/{device_id}/telemetry"
-    status_topic = f"omnisense/devices/{device_id}/status"
+    telemetry_topic = f"ims/devices/{device_id}/telemetry"
+    status_topic = f"ims/devices/{device_id}/status"
 
     print(f"Connecting to MQTT broker {cfg['mqtt_host']}:{cfg['mqtt_port']}...")
     client = mqtt.Client(client_id=f"uno_q_bridge_{device_id}")

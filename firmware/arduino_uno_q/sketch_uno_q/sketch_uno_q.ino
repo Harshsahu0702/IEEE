@@ -1,7 +1,7 @@
 #include <DHT.h>
 
 /*
- * OmniSense AI - Arduino Uno Q (MCU Sketch)
+ * IMS (Intelligent Monitoring System) - Arduino Uno Q (MCU Sketch)
  * Reads DHT22, MQ-2 (Analog), and PIR motion sensor.
  * Sends structured JSON to Linux side over Serial / Bridge.
  *

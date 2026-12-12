@@ -35,7 +35,7 @@ def get_standby_frame() -> bytes:
     img = np.zeros((480, 640, 3), dtype=np.uint8)
     img[:] = (24, 24, 27)
     cv2.rectangle(img, (10, 10), (630, 470), (45, 45, 55), 1)
-    cv2.putText(img, "OMNISENSE AI - OPTICAL STREAM", (30, 50),
+    cv2.putText(img, "IMS - OPTICAL STREAM", (30, 50),
                 cv2.FONT_HERSHEY_SIMPLEX, 0.75, (0, 220, 140), 2, cv2.LINE_AA)
     cv2.putText(img, "Standby: Initializing optical capture...", (30, 100),
                 cv2.FONT_HERSHEY_SIMPLEX, 0.5, (180, 180, 180), 1, cv2.LINE_AA)

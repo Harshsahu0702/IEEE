@@ -48,7 +48,7 @@ export const Login = () => {
           {/* <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 mb-4 shadow-lg shadow-emerald-950">
             <Shield className="w-7 h-7" />
           </div> */}
-          <h1 className="text-2xl font-bold tracking-tight text-white">OmniSense</h1>
+          <h1 className="text-2xl font-bold tracking-tight text-white">IMS</h1>
           <h1 className='text-[20px] mt-2 mb-2 font-bold tracking-tight text-white'>Welcome Back</h1>
           <p className="text-xs text-slate-400 font-mono mt-1">Sign in to access your monitoring workspace.</p>
         </div>
@@ -132,7 +132,7 @@ export const Login = () => {
         </div>
 
         <p className="text-center text-[10px] font-mono text-slate-400 mt-6">
-          OmniSense · Monitoring & Operations
+          IMS (Intelligent Monitoring System) · Monitoring & Operations
         </p>
       </div>
     </div>

@@ -38,8 +38,7 @@ yarn-error.log*
 *.db-shm
 *.db.corrupt
 evidence/
-reports/*.pdf
-reports/*.csv
+reports/
 
 # Environment & Models
 .env

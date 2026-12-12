@@ -310,7 +310,7 @@ class PersonDetector:
         cv2.rectangle(overlay, (0, 0), (w, 50), (20, 20, 25), -1)
         cv2.addWeighted(overlay, 0.75, annotated, 0.25, 0, annotated)
 
-        cv2.putText(annotated, "OMNISENSE VISION", (15, 32), cv2.FONT_HERSHEY_SIMPLEX, 0.65, (0, 240, 180), 2, cv2.LINE_AA)
+        cv2.putText(annotated, "IMS VISION", (15, 32), cv2.FONT_HERSHEY_SIMPLEX, 0.65, (0, 240, 180), 2, cv2.LINE_AA)
         cv2.putText(annotated, f"COUNT: {person_count}", (210, 32), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 255, 255), 2, cv2.LINE_AA)
         cv2.putText(annotated, f"DENSITY: {density_level.upper()}", (350, 32), cv2.FONT_HERSHEY_SIMPLEX, 0.6, badge_color, 2, cv2.LINE_AA)
 

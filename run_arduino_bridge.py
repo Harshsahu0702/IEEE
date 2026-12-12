@@ -1,8 +1,8 @@
 """
-OmniSense Arduino USB Serial Bridge (MQTT Event-Push Edition).
+IMS (Intelligent Monitoring System) Arduino USB Serial Bridge (MQTT Event-Push Edition).
 - Auto-detects connected Arduino COM port.
-- Relays real-time sensor telemetry to OmniSense MQTT broker.
-- Subscribes to MQTT topic `omnisense/alerts/strobe` for sub-15ms hardware strobe/buzzer activation.
+- Relays real-time sensor telemetry to IMS MQTT broker.
+- Subscribes to MQTT topic `ims/alerts/strobe` for sub-15ms hardware strobe/buzzer activation.
 """
 
 import os
@@ -20,7 +20,7 @@ try:
 except ImportError:
     pass
 
-API_URL = os.environ.get("OMNISENSE_API_URL", "http://localhost:8000/api")
+API_URL = os.environ.get("IMS_API_URL", "http://localhost:8000/api")
 MQTT_HOST = os.environ.get("MQTT_BROKER_HOST", "localhost")
 MQTT_PORT = int(os.environ.get("MQTT_BROKER_PORT", "1883"))
 MQTT_USER = os.environ.get("MQTT_USERNAME", "")
@@ -53,7 +53,7 @@ def _apply_alarm_state(ser, is_active: bool, threat_type: str = "", source: str 
 
 
 def start_mqtt_listener(ser):
-    """Connect to OmniSense MQTT broker for <15ms push-based strobe/buzzer triggers."""
+    """Connect to IMS MQTT broker for <15ms push-based strobe/buzzer triggers."""
     global mqtt_connected, mqtt_client
 
     def on_connect(client, userdata, flags, rc, properties=None):
@@ -61,8 +61,8 @@ def start_mqtt_listener(ser):
         rc_val = rc.value if hasattr(rc, "value") else rc
         if rc_val == 0:
             mqtt_connected = True
-            client.subscribe("omnisense/alerts/strobe", qos=1)
-            print(f"✓ [MQTT] Subscribed to omnisense/alerts/strobe ({MQTT_HOST}:{MQTT_PORT}) — push latency <15ms!")
+            client.subscribe("ims/alerts/strobe", qos=1)
+            print(f"✓ [MQTT] Subscribed to ims/alerts/strobe ({MQTT_HOST}:{MQTT_PORT}) — push latency <15ms!")
 
     def on_disconnect(client, userdata, flags=None, rc=None, properties=None):
         global mqtt_connected
@@ -119,7 +119,7 @@ def alarm_fallback_thread(ser):
 
 def main():
     print("=" * 64)
-    print("  OmniSense AI - Arduino Hardware Alarm & Telemetry Bridge")
+    print("  IMS (Intelligent Monitoring System) - Arduino Hardware Alarm & Telemetry Bridge")
     print("=" * 64)
 
     ports = list_ports()
@@ -196,7 +196,7 @@ def main():
                         "timestamp": int(time.time()),
                     }
                     mqtt_client.publish(
-                        f"omnisense/devices/{telemetry_payload['device_id']}/telemetry",
+                        f"ims/devices/{telemetry_payload['device_id']}/telemetry",
                         json.dumps(telemetry_payload),
                         qos=0,
                     )

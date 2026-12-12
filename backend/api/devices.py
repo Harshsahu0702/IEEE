@@ -162,7 +162,7 @@ def update_global_alarm(req: AlarmControlRequest):
                 "description": req.description or "",
                 "timestamp": datetime.utcnow().timestamp(),
             },
-            topic="omnisense/alerts/strobe",
+            topic="ims/alerts/strobe",
         )
     except Exception:
         pass
@@ -311,7 +311,7 @@ def ingest_telemetry_manual(
 
     # Pass through strict telemetry handler
     raw_bytes = bytes(str(payload_dict).replace("'", '"'), "utf-8")
-    processed = telemetry_handler.handle_raw_telemetry(raw_bytes, topic=f"omnisense/devices/{device_id}/telemetry")
+    processed = telemetry_handler.handle_raw_telemetry(raw_bytes, topic=f"ims/devices/{device_id}/telemetry")
     if not processed:
         raise HTTPException(status_code=400, detail="Invalid telemetry payload format")
 

@@ -139,7 +139,7 @@ class ReportGenerator:
             writer = csv.writer(f)
 
             # Header
-            writer.writerow(["OMNISENSE AI — OPERATIONAL INCIDENT & AUDIT REPORT"])
+            writer.writerow(["IMS (INTELLIGENT MONITORING SYSTEM) — OPERATIONAL INCIDENT & AUDIT REPORT"])
             writer.writerow(["Generated At", datetime.utcnow().isoformat() + " UTC"])
             writer.writerow(["Filter Range Start", start_date.isoformat() if start_date else "Beginning"])
             writer.writerow(["Filter Range End", end_date.isoformat() if end_date else "Current"])
@@ -263,7 +263,7 @@ class ReportGenerator:
         elements = []
 
         # 1. Header
-        elements.append(Paragraph("OmniSense AI — Security & Environmental Operations Report", title_style))
+        elements.append(Paragraph("IMS (Intelligent Monitoring System) — Security & Environmental Operations Report", title_style))
         date_str = f"Generated: {datetime.utcnow().strftime('%Y-%m-%d %H:%M:%S')} UTC | Report ID: {report_id}"
         range_str = f"Filter Period: {start_date.strftime('%Y-%m-%d') if start_date else 'All History'} to {end_date.strftime('%Y-%m-%d') if end_date else 'Present'}"
         elements.append(Paragraph(f"{date_str} &bull; {range_str}", subtitle_style))
@@ -380,7 +380,7 @@ class ReportGenerator:
         # 6. Privacy & Safety Declaration
         elements.append(HRFlowable(width="100%", thickness=0.8, color=colors.HexColor('#cbd5e1'), spaceAfter=10))
         privacy_text = (
-            "<b>OmniSense AI Compliance Declaration:</b> This system operates strictly under zero facial recognition "
+            "<b>IMS Compliance Declaration:</b> This system operates strictly under zero facial recognition "
             "and zero biometric identification policies. All vision detections are ephemeral bounding box classifications "
             "(COCO Class 0: person). All incident alert determinations are submitted through a mandatory human-in-the-loop "
             "review process and are never autonomously marked confirmed."

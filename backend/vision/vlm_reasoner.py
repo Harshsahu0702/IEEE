@@ -97,7 +97,7 @@ def _build_prompt(user_goal: str, context: dict) -> str:
         if parts:
             sensor_summary = "Live sensor context from Arduino:\n" + "\n".join(parts) + "\n\n"
 
-    return f"""You are OmniSense AI, an intelligent real-time computer vision alert engine.
+    return f"""You are IMS (Intelligent Monitoring System), an intelligent real-time computer vision alert engine.
 
 USER DIRECTIVE & ALERT CONDITION:
 \"{user_goal}\"

@@ -7,14 +7,14 @@ class Settings(BaseSettings):
     # App Settings
     ENVIRONMENT: str = "development"
     DEBUG: bool | str = True
-    PROJECT_NAME: str = "OmniSense AI"
+    PROJECT_NAME: str = "IMS (Intelligent Monitoring System)"
     API_V1_STR: str = "/api"
 
     # Database
-    DATABASE_URL: str = "sqlite:///./omnisense.db"
+    DATABASE_URL: str = "sqlite:///./ims.db"
 
     # Security & Auth
-    SECRET_KEY: str = "omnisense-super-secret-jwt-key-change-in-production-2026"
+    SECRET_KEY: str = "ims-super-secret-jwt-key-change-in-production-2026"
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 1440  # 24 hours
 
@@ -30,11 +30,11 @@ class Settings(BaseSettings):
     MQTT_BROKER_HOST: str = "localhost"
     MQTT_BROKER_PORT: int = 1883
     MQTT_KEEPALIVE: int = 60
-    MQTT_CLIENT_ID: str = "omnisense_backend_gateway"
-    MQTT_USERNAME: str = "omnisense_user"
-    MQTT_PASSWORD: str = "omnisense_pass"
-    MQTT_TOPIC_TELEMETRY: str = "omnisense/devices/+/telemetry"
-    MQTT_TOPIC_STATUS: str = "omnisense/devices/+/status"
+    MQTT_CLIENT_ID: str = "ims_backend_gateway"
+    MQTT_USERNAME: str = "ims_user"
+    MQTT_PASSWORD: str = "ims_pass"
+    MQTT_TOPIC_TELEMETRY: str = "ims/devices/+/telemetry"
+    MQTT_TOPIC_STATUS: str = "ims/devices/+/status"
     DEVICE_OFFLINE_TIMEOUT_SECONDS: int = 30
 
     # Vision & Camera

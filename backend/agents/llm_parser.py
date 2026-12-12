@@ -78,7 +78,7 @@ class LLMParser:
         return None
 
     def _build_prompt(self, command: str, modules: list[str]) -> str:
-        return f"""You are the Master Agent for OmniSense AI, an AI+IoT real-time monitoring system.
+        return f"""You are the Master Agent for IMS (Intelligent Monitoring System), an AI+IoT real-time monitoring system.
 Convert the following user command into a strict JSON plan according to these SYSTEM RULES:
 
 1. AVAILABLE PLUGINS: {json.dumps(modules)}

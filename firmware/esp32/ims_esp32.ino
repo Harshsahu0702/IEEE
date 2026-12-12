@@ -1,5 +1,5 @@
 /*
- * OmniSense AI - ESP32 Firmware
+ * IMS (Intelligent Monitoring System) - ESP32 Firmware
  * Multi-sensor station publishing over Wi-Fi and MQTT.
  * Sensors: DHT22 (Temp/Humidity), MQ-2 (Gas), PIR (Motion).
  *
@@ -55,7 +55,7 @@ void reconnectMqtt() {
       Serial.println(" Connected!");
       // Publish online status
       char statusTopic[128];
-      snprintf(statusTopic, sizeof(statusTopic), "omnisense/devices/%s/status", DEVICE_ID);
+      snprintf(statusTopic, sizeof(statusTopic), "ims/devices/%s/status", DEVICE_ID);
       char statusPayload[256];
       snprintf(statusPayload, sizeof(statusPayload),
         "{\"device_id\":\"%s\",\"status\":\"online\",\"ip\":\"%s\"}",
@@ -104,7 +104,7 @@ void loop() {
       DEVICE_ID, t, h, gasPpm, motion ? "true" : "false");
 
     char topic[128];
-    snprintf(topic, sizeof(topic), "omnisense/devices/%s/telemetry", DEVICE_ID);
+    snprintf(topic, sizeof(topic), "ims/devices/%s/telemetry", DEVICE_ID);
 
     mqttClient.publish(topic, payload);
     Serial.printf("Published -> %s: %s\n", topic, payload);

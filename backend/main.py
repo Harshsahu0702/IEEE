@@ -20,7 +20,7 @@ from backend.iot.mqtt_client import mqtt_service
 from backend.monitoring.runner import task_manager
 from backend.monitoring.cleanup import cleanup_expired_evidence
 
-logger = logging.getLogger("OmniSense")
+logger = logging.getLogger("IMS")
 
 
 @asynccontextmanager
@@ -74,7 +74,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(
     title=settings.PROJECT_NAME,
-    description="OmniSense AI - AI+IoT Real-time Monitoring Monolith",
+    description="IMS (Intelligent Monitoring System) - AI+IoT Real-time Monitoring Monolith",
     version="1.0.0",
     lifespan=lifespan
 )

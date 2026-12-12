@@ -5,7 +5,7 @@
 #define WIFI_SSID "Your_WiFi_SSID"
 #define WIFI_PASSWORD "Your_WiFi_Password"
 
-// OmniSense MQTT Broker Configuration
+// IMS MQTT Broker Configuration
 #define MQTT_BROKER_HOST "YOUR_LAPTOP_IP"
 #define MQTT_BROKER_PORT 1883
 #define MQTT_USERNAME ""

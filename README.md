@@ -1,6 +1,6 @@
-# OmniSense AI — Universal AI+IoT Autonomous Monitoring Platform
+# IMS (Intelligent Monitoring System) — Universal AI+IoT Autonomous Monitoring Platform
 
-**OmniSense AI** transforms existing cameras and low-cost IoT sensors into a **natural-language reconfigurable monitoring system**. Instead of deploying separate hardcoded AI models for every use case, operators describe any monitoring goal in plain English or Hinglish, approve the generated plan, view live 20 FPS annotated video with adaptive sensor telemetry, and verify alerts under strict **Human-in-the-Loop Governance**.
+**IMS (Intelligent Monitoring System)** transforms existing cameras and low-cost IoT sensors into a **natural-language reconfigurable monitoring system**. Instead of deploying separate hardcoded AI models for every use case, operators describe any monitoring goal in plain English or Hinglish, approve the generated plan, view live 20 FPS annotated video with adaptive sensor telemetry, and verify alerts under strict **Human-in-the-Loop Governance**.
 
 ---
 
@@ -32,9 +32,9 @@
 
 ---
 
-## Why OmniSense AI?
+## Why IMS (Intelligent Monitoring System)?
 
-| Capability | Traditional CCTV | Single-Purpose AI Camera | **OmniSense AI** |
+| Capability | Traditional CCTV | Single-Purpose AI Camera | **IMS** |
 | :--- | :--- | :--- | :--- |
 | **Rule Setup** | Manual watching | Hardcoded per task | **Natural language (zero retraining)** |
 | **Detection Scope** | None | Fixed class list | **Open-vocabulary + VLM action reasoning** |
@@ -59,7 +59,7 @@ Powered by a single adaptive engine (`UniversalMonitorRunner`) with zero scenari
 ## System Architecture
 
 <p align="center">
-  <img src="assets/architecture.png" alt="OmniSense AI System Architecture" width="100%"/>
+  <img src="assets/architecture.png" alt="IMS (Intelligent Monitoring System) Architecture" width="100%"/>
 </p>
 
 ### How It Works (3-Step Operator Workflow)

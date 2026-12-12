@@ -73,7 +73,7 @@ class SafetyPolicy:
             if re.search(pat, text, re.IGNORECASE):
                 return (
                     "blocked",
-                    "Privacy Violation: OmniSense AI strictly prohibits facial recognition and identity tracking. "
+                    "Privacy Violation: IMS strictly prohibits facial recognition and identity tracking. "
                     "Only anonymous spatial aggregate counting (person count & crowd density) is allowed."
                 )
 

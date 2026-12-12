@@ -43,7 +43,7 @@ export const Navbar = ({ systemStatus = 'operational', openEventsCount = 0, side
           </div>
           <div>
             <span className="font-bold tracking-tight text-slate-900 flex items-center gap-1.5 text-base">
-              OmniSense <span className="text-emerald-700 font-mono text-xs px-1.5 py-0.5 rounded bg-emerald-50 border border-emerald-200">AI</span>
+              IMS <span className="text-emerald-700 font-mono text-xs px-1.5 py-0.5 rounded bg-emerald-50 border border-emerald-200">AI</span>
             </span>
             <p className="text-[10px] text-slate-500 font-mono tracking-wider uppercase">Security & AIoT Operations</p>
           </div>

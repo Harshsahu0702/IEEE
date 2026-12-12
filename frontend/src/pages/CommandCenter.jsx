@@ -404,7 +404,7 @@ export const CommandCenter = () => {
             <div className="p-5 rounded-xl bg-rose-500/10 border border-rose-500/30 space-y-2">
               <div className="flex items-center gap-2 text-rose-400 font-bold text-sm">
                 <AlertOctagon className="w-5 h-5" />
-                <span>Command Blocked by OmniSense Safety Guardrails</span>
+                <span>Command Blocked by IMS Safety Guardrails</span>
               </div>
               <p className="text-xs text-rose-300 leading-relaxed font-mono">
                 {planResult.explanation?.safety_reason || 'Request violates strict privacy and ethical policies.'}

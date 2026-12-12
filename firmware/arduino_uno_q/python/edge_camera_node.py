@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """
-OmniSense AI - Arduino UNO Q Edge Camera & Motion Node
+IMS (Intelligent Monitoring System) - Arduino UNO Q Edge Camera & Motion Node
 Runs on the Qualcomm QRB2210 Debian Linux side of the Arduino UNO Q.
 
 What it does (Zero Laptop CPU used for motion detection):
 1. Captures frames from a USB webcam plugged into the Arduino UNO Q (/dev/video0).
 2. Runs lightweight edge motion detection directly on the Arduino UNO Q.
-3. Streams live MJPEG video at http://<ARDUINO_IP>:8080/video for OmniSense UI.
-4. Publishes motion events to the OmniSense MQTT broker on the laptop.
+3. Streams live MJPEG video at http://<ARDUINO_IP>:8080/video for IMS UI.
+4. Publishes motion events to the IMS MQTT broker on the laptop.
 """
 
 import os
@@ -21,7 +21,7 @@ import cv2
 import paho.mqtt.client as mqtt
 
 # Configuration (override via environment variables or edit defaults)
-LAPTOP_MQTT_HOST = os.environ.get("OMNISENSE_HOST", "localhost")
+LAPTOP_MQTT_HOST = os.environ.get("IMS_HOST", "localhost")
 MQTT_PORT = int(os.environ.get("MQTT_PORT", "1883"))
 MQTT_USER = os.environ.get("MQTT_USERNAME", "")
 MQTT_PASS = os.environ.get("MQTT_PASSWORD", "")
@@ -68,7 +68,7 @@ class MJPEGHandler(BaseHTTPRequestHandler):
 def main():
     global latest_jpeg
 
-    # 1. Connect to OmniSense MQTT broker on laptop
+    # 1. Connect to IMS MQTT broker on laptop
     client = mqtt.Client(client_id=f"uno_q_edge_{DEVICE_ID}")
     if MQTT_USER:
         client.username_pw_set(MQTT_USER, MQTT_PASS)
@@ -91,7 +91,7 @@ def main():
 
     prev_gray = None
     last_motion_pub = 0.0
-    topic = f"omnisense/devices/{DEVICE_ID}/telemetry"
+    topic = f"ims/devices/{DEVICE_ID}/telemetry"
 
     print("[EDGE] Running motion detection on Arduino UNO Q (0% laptop CPU)...")
     while True:

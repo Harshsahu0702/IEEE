@@ -13,7 +13,7 @@ logger = logging.getLogger(__name__)
 
 class PluginRegistry:
     """
-    Central registry for OmniSense monitoring plugins.
+    Central registry for IMS monitoring plugins.
     Features:
     - Auto-discovery in monitoring/*/ folders
     - Dynamic plugin instantiation

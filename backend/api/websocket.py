@@ -74,7 +74,7 @@ async def websocket_dashboard_endpoint(websocket: WebSocket):
         # Send initial handshake message
         await websocket.send_json({
             "type": "connection_ack",
-            "message": "Connected to OmniSense AI real-time dashboard stream",
+            "message": "Connected to IMS real-time dashboard stream",
             "timestamp": None
         })
         while True:

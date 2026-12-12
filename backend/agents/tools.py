@@ -53,7 +53,7 @@ class RegisteredTools:
 
     @staticmethod
     def get_status() -> Dict[str, Any]:
-        """Returns current operational status of the OmniSense monitoring engine."""
+        """Returns current operational status of the IMS monitoring engine."""
         db: Session = SessionLocal()
         try:
             tasks = crud.get_tasks(db, limit=10)

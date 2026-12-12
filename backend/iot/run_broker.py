@@ -1,5 +1,5 @@
 """
-OmniSense AI - Standalone Python MQTT Broker
+IMS (Intelligent Monitoring System) - Standalone Python MQTT Broker
 Alternative to Docker Mosquitto for local development.
 Runs an MQTT broker on localhost:1883 without Docker.
 """
@@ -15,7 +15,7 @@ logging.basicConfig(
     format="%(asctime)s [%(levelname)s] %(message)s",
     datefmt="%H:%M:%S"
 )
-logger = logging.getLogger("OmniSenseBroker")
+logger = logging.getLogger("IMSBroker")
 
 broker_config = {
     'listeners': {
@@ -34,7 +34,7 @@ broker_config = {
 
 async def run():
     print("=" * 65)
-    print("  OMNISENSE AI — STANDALONE PYTHON MQTT BROKER")
+    print("  IMS (INTELLIGENT MONITORING SYSTEM) — STANDALONE PYTHON MQTT BROKER")
     print("  Port: 1883 (TCP) | Host: localhost (0.0.0.0)")
     print("  Status: Listening for IoT devices and simulator")
     print("  (Press Ctrl+C to stop)")
